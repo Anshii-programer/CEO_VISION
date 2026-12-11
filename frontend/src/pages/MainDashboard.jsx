@@ -148,6 +148,15 @@ export default function MainDashboard({ user, onLogout }) {
       .some((value) => String(value || '').toLowerCase().includes(query)))
     : selectedRecords;
   const count = (type) => records.filter((record) => record.type === type).length;
+  const currentDate = new Date();
+  const hour = currentDate.getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const formattedDate = new Intl.DateTimeFormat('en-IN', {
+    weekday: 'long',
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+  }).format(currentDate).toUpperCase();
   const overview = {
     clients: count('clients'),
     leads: count('leads'),
@@ -231,7 +240,7 @@ export default function MainDashboard({ user, onLogout }) {
   const renderDashboard = () => (
     <>
       <div className="welcome-row">
-        <div><p className="eyebrow">WEDNESDAY, 14 OCTOBER 2026</p><h1>Good morning, John <span>👋</span></h1><p className="muted">Here&apos;s what&apos;s happening with your business today.</p></div>
+        <div><p className="eyebrow">{formattedDate}</p><h1>{greeting}, {user.name} <span>👋</span></h1><p className="muted">Here&apos;s what&apos;s happening with your business today.</p></div>
         <button className="button button-primary" onClick={() => openCreate('leads')}>＋ <span>New record</span></button>
       </div>
       <section className="metric-grid dashboard-metrics" aria-label="CRM summary">
